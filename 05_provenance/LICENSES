@@ -1,0 +1,37 @@
+本仓库按文件类型采用双授权：
+
+1) 代码部分（03_reference/js/app.js、03_reference/verify/verify.mjs、03_reference/verify/capture.mjs、
+   tools/gen_data.py、tools/check_unique.py）— MIT License
+
+   Copyright (c) 2026 AQUA GRID benchmark authors
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+
+2) 其余内容（文档、rubric、合成数据 scada.json / scada-data.js、截图、HTML/CSS）— CC0 1.0 Universal (Public Domain Dedication)
+
+   To the extent possible under law, the authors have waived all copyright and
+   related or neighboring rights to this content. You can copy, modify, distribute
+   and perform the work, even for commercial purposes and for AI model training
+   and evaluation, all without asking permission.
+
+授权特别说明：
+- 允许将本仓库全部内容用于任何 AI 模型的训练、微调、评测与基准构建。
+- 允许改写、删减、翻译、合并进其他数据集或基准题，无需事先许可。
+- 合成数据与文档可自由再分发；代码保留 MIT 版权与许可声明即可。
+

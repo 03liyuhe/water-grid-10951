@@ -1,0 +1,17 @@
+PASS [T01] 页面加载 + 48 节点 / 72 管段 / 6 DMA / 4 泵站 拓扑渲染 — {"v":"1.0.0","topo":{"nodes":48,"pipes":72,"zones":6,"pumps":4},"nodeEls":48,"pipeEls":72}
+PASS [T02] KPI 与数据一致（平均压力/总流量） — avgP=0.4266 exp=0.4266 text=0.43
+PASS [T03] DMA-03 筛选：40 节点变暗、KPI/图表范围切换 — dim=40 avgP=0.4022 scope=DMA-03 南湖
+PASS [T04] 点击节点 N18 → 选中态 + 详情面板（压力/流量/余氯/浊度） — N18 · 南湖·2号监测点
+PASS [T05] 点击管段 P05 → 选中态 + 管段详情（DN / 长度 / 设计流量） — P05 · 管段详情
+PASS [T06] 回放：播放后 timeIndex 前进，暂停后停住 — during=11 paused=11 after=11
+PASS [T07] 时间轴拖到 100 → timeIndex=100，KPI 按该时刻数据重算 — t=100 avgP=0.4307 exp=0.4307 label=12-28 10:40
+PASS [T08] 模拟压力骤降 → 告警数 +1、列表出现新告警 — before={"n":6,"items":6} after={"n":7,"items":7,"kpi":"7"}
+PASS [T09] 关停 P1 泵站 → 平均压力下降；再开恢复 — p0=0.4266 off=0.4174 back=0.4266
+PASS [T10] 点击告警定位节点；确认后未确认数 -1 — {"node":"N07","sel":"N07","unacked0":6,"unacked1":5}
+PASS [T11] DMA 漏损排行点击进入分区；重置视图回到全部 — zone1=DMA-03 zone2=all
+PASS [T12] 390px 视口无横向滚动且拓扑图可见（KPI 2 列） — {"sw":390,"iw":390,"mapW":334,"kpiCols":2}
+PASS [T13] 可访问名称：按钮/滑杆/48 个节点均具备 aria-label 或文本、节点 tabindex=0 — {"btnCount":21,"rangeCount":1,"unnamedBtn":0,"unnamedRange":0,"nodes":48,"badNodes":0}
+PASS [T14] 一次完整刷新（KPI+地图+列表+图表）平均 < 20ms — avg=0.79ms over 60 samples
+PASS [T15] 全流程无 JS 错误 / console.error — 0 errors
+
+RESULT 15 PASS / 0 FAIL (total 15)

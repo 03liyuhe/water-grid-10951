@@ -1,0 +1,10 @@
+{
+  "name": "aqua-grid-verify",
+  "private": true,
+  "type": "module",
+  "description": "Playwright acceptance checks for AQUA GRID dashboard (15 checks)",
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
+

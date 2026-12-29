@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水脉 AQUA GRID · 城市供水管网监控台</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="32" height="32"><path d="M16 2c5 6 9 10 9 15a9 9 0 1 1-18 0c0-5 4-9 9-15z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21c3-2 5 2 8 0s5 2 8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <div>
+      <h1>水脉 · AQUA GRID <span class="ver">v1.0</span></h1>
+      <p>城市供水管网 GIS 压力与漏损监控台 · DMA 分区 / SCADA 回放</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span class="chip" id="live-chip"><span class="dot" aria-hidden="true"></span><span id="live-text">回放就绪</span></span>
+    <span class="clock mono" id="clock">--</span>
+  </div>
+</header>
+
+<section class="kpis" aria-label="关键指标">
+  <article class="kpi"><span class="kpi-label">在线节点</span><strong id="kpi-online">--</strong><span class="kpi-sub" id="kpi-online-sub">/ 48 个监测点</span></article>
+  <article class="kpi"><span class="kpi-label">平均压力</span><strong id="kpi-pressure">--</strong><span class="kpi-sub">MPa</span></article>
+  <article class="kpi"><span class="kpi-label">总流量</span><strong id="kpi-flow">--</strong><span class="kpi-sub">m³/h</span></article>
+  <article class="kpi"><span class="kpi-label">夜间最小流量</span><strong id="kpi-mnf">--</strong><span class="kpi-sub">m³/h · 24h</span></article>
+  <article class="kpi"><span class="kpi-label">漏损率</span><strong id="kpi-leak">--</strong><span class="kpi-sub">% · DMA 均值</span></article>
+  <article class="kpi"><span class="kpi-label">告警（未确认）</span><strong id="kpi-alerts">--</strong><span class="kpi-sub" id="kpi-alerts-sub">24h 窗口</span></article>
+</section>
+
+<section class="toolbar">
+  <div class="zones" id="zone-filter" role="tablist" aria-label="DMA 分区筛选"></div>
+  <div class="tool-right">
+    <button id="btn-reset" class="btn ghost" type="button">重置视图</button>
+  </div>
+</section>
+
+<main class="layout">
+  <div class="col-main">
+    <section class="card map-card">
+      <div class="card-head">
+        <h2>管网 GIS 拓扑 <span class="hint" id="map-hint">点击节点 / 管段查看详情 · 键盘 Tab + Enter 可选节点</span></h2>
+        <div class="zone-legend" id="zone-legend" aria-hidden="true"></div>
+      </div>
+      <div class="map-wrap">
+        <svg id="network" viewBox="0 0 1000 560" role="img" aria-label="48 节点 72 管段供水管网拓扑图" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+      <div class="map-foot">
+        <span id="map-summary">节点 48 · 管段 72 · DMA 6</span>
+        <span class="legend-inline"><i class="dot pump"></i>泵站 <i class="dot plant"></i>水厂 <i class="dot valve"></i>阀门 <i class="dot mon"></i>监测点 <i class="dot alarm"></i>告警</span>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="card-head">
+        <h2>24 小时压力 / 流量趋势 <span class="hint" id="chart-scope">全域</span></h2>
+        <div class="chart-legend"><span class="lg p">压力 MPa</span><span class="lg f">流量 m³/h</span></div>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="trend" aria-label="24 小时压力与流量趋势图"></canvas>
+        <div id="chart-tip" class="chart-tip" hidden></div>
+      </div>
+      <div class="replay">
+        <button id="btn-play" class="btn primary" type="button">▶ 回放</button>
+        <input id="time-slider" type="range" min="0" max="143" step="1" value="143" aria-label="回放时间轴（0 到 143，共 144 帧）">
+        <span id="time-label" class="mono">--</span>
+      </div>
+    </section>
+  </div>
+
+  <aside class="col-side">
+    <section class="card dma-card">
+      <div class="card-head"><h2>DMA 漏损排行</h2><span class="tag">24h 漏损率</span></div>
+      <ul id="dma-list" class="dma-list"></ul>
+    </section>
+
+    <section class="card alert-card">
+      <div class="card-head"><h2>告警流 <span class="badge" id="alert-badge">0</span></h2><span class="tag">点击定位节点</span></div>
+      <ul id="alert-list" class="alert-list"></ul>
+    </section>
+
+    <section class="card pump-card">
+      <div class="card-head"><h2>调度推演</h2><span class="tag">what-if</span></div>
+      <div id="pump-list" class="pump-list"></div>
+      <div class="sim-actions">
+        <button id="btn-inject" class="btn danger" type="button">模拟压力骤降</button>
+      </div>
+      <p class="sim-note" id="sim-note">关闭泵站会降低所属 DMA 压力；模拟骤降会在当前时刻新增一条告警。</p>
+    </section>
+
+    <section class="card detail-card">
+      <div class="card-head"><h2 id="detail-title">节点 / 管段详情</h2><button id="btn-clear-sel" class="link-btn" type="button">清除选择</button></div>
+      <div id="detail-body" class="detail-body"><p class="empty">点击 GIS 拓扑中的节点或管段查看详情</p></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot">数据为固定种子 20261228 合成，仅用于基准题评测 · <span class="mono">window.__aqua</span> 提供确定性验收接口</footer>
+
+<script src="js/scada-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,8 @@
+node_modules/
+*.log
+*.zip
+smoke*
+audit_*
+_devtest*
+__pycache__/
+
