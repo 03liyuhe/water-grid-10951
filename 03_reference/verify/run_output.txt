@@ -11,7 +11,7 @@ PASS [T10] 点击告警定位节点；确认后未确认数 -1 — {"node":"N07"
 PASS [T11] DMA 漏损排行点击进入分区；重置视图回到全部 — zone1=DMA-03 zone2=all
 PASS [T12] 390px 视口无横向滚动且拓扑图可见（KPI 2 列） — {"sw":390,"iw":390,"mapW":334,"kpiCols":2}
 PASS [T13] 可访问名称：按钮/滑杆/48 个节点均具备 aria-label 或文本、节点 tabindex=0 — {"btnCount":21,"rangeCount":1,"unnamedBtn":0,"unnamedRange":0,"nodes":48,"badNodes":0}
-PASS [T14] 一次完整刷新（KPI+地图+列表+图表）平均 < 20ms — avg=0.79ms over 60 samples
+PASS [T14] 一次完整刷新（KPI+地图+列表+图表）平均 < 20ms — avg=0.98ms over 60 samples
 PASS [T15] 全流程无 JS 错误 / console.error — 0 errors
 
 RESULT 15 PASS / 0 FAIL (total 15)
